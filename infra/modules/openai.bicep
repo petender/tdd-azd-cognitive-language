@@ -51,12 +51,12 @@ resource subnet 'Microsoft.Network/virtualNetworks/subnets@2020-06-01' existing 
 
 resource gptDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openaiService
-  name: 'gpt-4.1-mini'
+  name: 'gpt-5.4-mini'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
@@ -70,6 +70,7 @@ resource openaiServiceUserRole 'Microsoft.Authorization/roleDefinitions@2022-04-
 }
 
 resource openaiServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: openaiService
   name: guid(principalId, openaiService.id, openaiServiceUserRole.id)
   properties: {
     description: 'User role assignment for OpenAI Service'

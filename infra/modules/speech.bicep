@@ -52,6 +52,7 @@ resource speechServiceUserRole 'Microsoft.Authorization/roleDefinitions@2022-04-
 }
 
 resource speechServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: speechService
   name: guid(principalId, speechService.id, speechServiceUserRole.id)
   properties: {
     description: 'User role assignment for Speech Service'

@@ -48,10 +48,11 @@ resource subnet 'Microsoft.Network/virtualNetworks/subnets@2020-06-01' existing 
 }
 
 resource languageServiceUserRole 'Microsoft.Authorization/roleDefinitions@2022-04-01' existing = {
-  name: 'f07febfe-79bc-46b1-8b37-790e26e6e498' // Cognitive Services language Recognizer
+  name: 'f07febfe-79bc-46b1-8b37-790e26e6e498' // Cognitive Services Language Owner
 }
 
 resource languageServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: languageService
   name: guid(principalId, languageService.id, languageServiceUserRole.id)
   properties: {
     description: 'User role assignment for language Service'

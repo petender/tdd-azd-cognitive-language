@@ -18,7 +18,8 @@ param location string
 var abbrs = loadJsonContent('./abbreviations.json')
 var uniqueSuffix = substring(uniqueString(subscription().id, environmentName), 1, 5)
 @description('IP address to allow for Cognitive Service connection')
-param ipAddress string = ''
+@minLength(1)
+param ipAddress string
 param cognitiveServices string = 'cognitiveServices'
 
 // Tags that should be applied to all resources.

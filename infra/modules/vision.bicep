@@ -46,10 +46,11 @@ resource subnet 'Microsoft.Network/virtualNetworks/subnets@2020-06-01' existing 
 }
 
 resource visionServiceUserRole 'Microsoft.Authorization/roleDefinitions@2022-04-01' existing = {
-  name: '93586559-c37d-4a6b-ba08-b9f0940c2d73' // Cognitive Services custom vision User
+  name: 'a97b65f3-24c7-4388-baec-2e87135dc908' // Cognitive Services User
 }
 
 resource visionServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: visionService
   name: guid(principalId, visionService.id, visionServiceUserRole.id)
   properties: {
     description: 'User role assignment for vision Service'

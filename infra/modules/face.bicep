@@ -52,6 +52,7 @@ resource faceServiceUserRole 'Microsoft.Authorization/roleDefinitions@2022-04-01
 }
 
 resource faceServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: faceService
   name: guid(principalId, faceService.id, faceServiceUserRole.id)
   properties: {
     description: 'User role assignment for face Service'

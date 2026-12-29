@@ -24,30 +24,25 @@ Follow the steps below to set up your environment and start utilizing the featur
 
 ### Prerequisites
 
-- Python (>= 3.8)
+- Python 3.12 or later
+- Azure CLI signed in as the same user that provisioned the resources
 - Visual Studio Code
   
 ### Installation
 
-1. Clone this repository to your local machine.
+1. Provision the resources using the [repository README](../README.md), then navigate to this directory.
 
 ```bash
-git clone https://github.com/VincentK16/azure-ai-vision.git
+cd src
 ```
 
-2. Navigate to the project directory.
-
-```bash
-cd azure-ai-vision
-```
-
-3. Create a virtual environment.
+2. Create a virtual environment.
 
 ```bash
 python -m venv <name_of_your_env>
 ```
 
-4. Activate the virtual environment.
+3. Activate the virtual environment.
 
 - On Windows:
 
@@ -60,38 +55,36 @@ python -m venv <name_of_your_env>
 source <name_of_your_env>/bin/activate
 ```
 
-5. Install project dependencies from the requirements.txt file.
+4. Install project dependencies from the requirements.txt file.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-6. Create a .env file in the root directory of your project to store sensitive information such as the Azure OpenAI resource's keys. You can find a sample .env file in the repository called `.env_sample`. Duplicate this file and rename it to `.env`, then fill in the necessary values.
+5. Sign in using Azure CLI:
 
 ```bash
-cp .env_sample .env
+az login
 ```
 
-Now, you're ready to use the secrets stored in your `.env` file securely within your project. Feel free to customize the `.env` file with your other specific secrets and configurations as needed.
+Set `VISION_ENDPOINT` and `FACE_ENDPOINT` in your environment or a local `src/.env` file to the corresponding values shown by `azd env get-values`. These are resource endpoints, not keys. The clients authenticate with `DefaultAzureCredential`.
 
-**Note: Never share your `.env` file publicly or commit it to version control systems like Git, as it contains sensitive information. The best practice is to use a `.gitignore` file in your repo to avoid commiting the `.env` file.**
-
-7. Run the web app.
+6. Run the web app.
    
 ```bash
 python app.py
 ```
 
-8. Browse to the web app.
+7. Browse to the web app.
 
 ```bash
-https://127.0.0.1:5000/
+http://127.0.0.1:5000/
 ```
 
 ### Web App Routes
 ```bash
-- Image Analysis: https://127.0.0.1:5000/
-- Face Analysis: https://127.0.0.1:5000/face
-- Verify Faces: https://127.0.0.1:5000/verify_faces
+- Image Analysis: http://127.0.0.1:5000/
+- Face Analysis: http://127.0.0.1:5000/face
+- Verify Faces: http://127.0.0.1:5000/verify_faces
 ```
 
