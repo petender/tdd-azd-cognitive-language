@@ -9,7 +9,7 @@ from azure.ai.vision.face.models import (
     FaceAttributeTypeRecognition04,
 )
 
-from azure.core.credentials import AzureKeyCredential
+from azure.identity import DefaultAzureCredential
 import requests
 from PIL import Image, ImageDraw, ImageFont
 from io import BytesIO
@@ -17,17 +17,15 @@ from io import BytesIO
 # Load environment variables from .env file
 load_dotenv()
 
-# Set the values of your face API endpoint and key
+# Set the values of your face API endpoint
 endpoint = os.getenv("FACE_ENDPOINT")
-key = os.getenv("FACE_KEY")
 
-print(endpoint, key)
 
-if not endpoint or not key:
-    raise ValueError("Missing environment variable 'FACE_ENDPOINT' or 'FACE_KEY'")
+if not endpoint:
+    raise ValueError("Missing environment variable 'FACE_ENDPOINT'")
 
 # Create a Face client
-face_client = FaceClient(endpoint, AzureKeyCredential(key))
+face_client = FaceClient(endpoint, DefaultAzureCredential())
 
 def analyze_face(image_url):
     # Detect faces in the image

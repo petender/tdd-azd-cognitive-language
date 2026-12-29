@@ -19,7 +19,7 @@ resource openaiService 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
     apiProperties: {
       statisticsEnabled: false
     }
-    disableLocalAuth: false // for now do support api key authentication
+    disableLocalAuth: true
     publicNetworkAccess: (ipAddress != '') ? 'Enabled' : 'Disabled'
     networkAcls: (ipAddress != '') ? {
       defaultAction: 'Deny'
@@ -51,17 +51,17 @@ resource subnet 'Microsoft.Network/virtualNetworks/subnets@2020-06-01' existing 
 
 resource gptDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openaiService
-  name: 'gpt-4o'
+  name: 'gpt-4.1-mini'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4o'
-      version: '2024-05-13'
+      name: 'gpt-4.1-mini'
+      version: '2025-04-14'
     }
   }
   sku: {
     capacity: 10
-    name: 'Standard'
+    name: 'GlobalStandard'
   }
 }
 
@@ -82,5 +82,3 @@ resource openaiServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01' 
 output endpoint string = openaiService.properties.endpoint
 output openaiid string = openaiService.id
 output deploymentName string = gptDeployment.name
-#disable-next-line outputs-should-not-contain-secrets // Don't use this in production, it's just for testing purposes.
-output apikey string = openaiService.listKeys().key1

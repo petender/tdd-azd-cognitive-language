@@ -8,7 +8,7 @@ from werkzeug.utils import secure_filename
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 app.config['FACE_ID_FOLDER'] = 'static/face_ids' 
-app.secret_key = 'supersecretkey'  # Needed for flashing messages
+app.secret_key = os.environ.get('FLASK_SECRET_KEY') or os.urandom(32)
 
 @app.route('/', methods=['GET', 'POST'])
 def index():

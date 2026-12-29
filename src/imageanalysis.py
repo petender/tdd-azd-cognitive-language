@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from azure.ai.vision.imageanalysis import ImageAnalysisClient
 from azure.ai.vision.imageanalysis.models import VisualFeatures
-from azure.core.credentials import AzureKeyCredential
+from azure.identity import DefaultAzureCredential
 from PIL import Image, ImageDraw
 import requests
 from io import BytesIO
@@ -11,17 +11,16 @@ from io import BytesIO
 # Load environment variables from .env file
 load_dotenv()
 
-# Set the values of your computer vision endpoint and computer vision key
+# Set the values of your computer vision endpoint
 endpoint = os.getenv("VISION_ENDPOINT")
-key = os.getenv("VISION_KEY")
 
-if not endpoint or not key:
-    raise ValueError("Missing environment variable 'VISION_ENDPOINT' or 'VISION_KEY'")
+if not endpoint:
+    raise ValueError("Missing environment variable 'VISION_ENDPOINT'")
 
 # Create an Image Analysis client
 client = ImageAnalysisClient(
     endpoint=endpoint,
-    credential=AzureKeyCredential(key)
+    credential=DefaultAzureCredential()
 )
 
 def analyze_image(image_url, visual_features, gender_neutral_caption, model_version):

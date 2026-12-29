@@ -11,7 +11,7 @@ Most Azure AI services are available through REST APIs and client library SDKs i
 <br>
 
 ### Prerequisites
-- Python (>= 3.8)
+- Python 3.12 or later
 - Visual Studio Code
 - [Azure Developer CLI - AZD](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd)
     - When installing AZD, the above the following tools will be installed on your machine as well, if not already installed:
@@ -23,15 +23,15 @@ Most Azure AI services are available through REST APIs and client library SDKs i
 
 1. Create a new folder on your machine.
 ```
-mkdir azd-vision-face
+mkdir tdd-azd-cognitive-language
 ```
 2. Next, navigate to the new folder.
 ```
-cd azd-vision-face
+cd tdd-azd-cognitive-language
 ```
 3. Next, run `azd init` to initialize the deployment.
 ```
-azd init -t VincentK16/azd-vision-face
+azd init
 ```
 4. Finally, run `azd up` to deploy the needed azure resources
 ```

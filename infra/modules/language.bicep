@@ -16,7 +16,7 @@ resource languageService 'Microsoft.CognitiveServices/accounts@2022-03-01' = {
   }
   properties: {
     customSubDomainName: languageServiceName // Set the custom subdomain name for the language Service
-    disableLocalAuth: false // for now do not support api key authentication
+    disableLocalAuth: true
     publicNetworkAccess: (ipAddress != '') ? 'Enabled' : 'Disabled'
     networkAcls: (ipAddress != '') ? {
       defaultAction: 'Deny'
@@ -63,5 +63,3 @@ resource languageServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01
 
 output languageid string = languageService.id
 output endpoint string = languageService.properties.endpoint
-#disable-next-line outputs-should-not-contain-secrets // Don't use this in production, it's just for testing purposes.
-output apikey string = languageService.listKeys().key1

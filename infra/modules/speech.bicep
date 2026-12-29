@@ -16,7 +16,7 @@ resource speechService 'Microsoft.CognitiveServices/accounts@2022-03-01' = {
   }
   properties: {
     customSubDomainName: speechServiceName // Set the custom subdomain name for the Speech Service
-    disableLocalAuth: false // for now do support api key authentication
+    disableLocalAuth: true
     publicNetworkAccess: (ipAddress != '') ? 'Enabled' : 'Disabled'
     networkAcls: (ipAddress != '') ? {
       defaultAction: 'Deny'
@@ -63,5 +63,3 @@ resource speechServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01' 
 
 output speechid string = speechService.id
 output endpoint string = speechService.properties.endpoint
-#disable-next-line outputs-should-not-contain-secrets // Don't use this in production, it's just for testing purposes.
-output apikey string = speechService.listKeys().key1

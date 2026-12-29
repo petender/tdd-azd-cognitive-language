@@ -15,7 +15,7 @@ resource visionService 'Microsoft.CognitiveServices/accounts@2024-10-01' = {
     }
   properties: {
     customSubDomainName: visionServiceName // Set the custom subdomain name for the vision Service
-    disableLocalAuth: false // for now do support api key authentication
+    disableLocalAuth: true
     publicNetworkAccess: (ipAddress != '') ? 'Enabled' : 'Disabled'
     networkAcls: (ipAddress != '') ? {
       defaultAction: 'Deny'
@@ -61,5 +61,3 @@ resource visionServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01' 
 
 output visionid string = visionService.id
 output endpoint string = visionService.properties.endpoint
-#disable-next-line outputs-should-not-contain-secrets // Don't use this in production, it's just for testing purposes.
-output apikey string = visionService.listKeys().key1
