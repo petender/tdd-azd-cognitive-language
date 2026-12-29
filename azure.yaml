@@ -7,16 +7,3 @@ metadata:
   template: tdd-azd-cognitive-language@0.0.1
 infra:
    provider: "bicep"
-
-hooks:
-  preprovision:
-    shell: pwsh
-    run: |
-      #Grabs the Public IP of the currently connected PC and adds it into a variable.
-      $publicip = (Invoke-WebRequest -uri "http://ifconfig.me/ip").Content
-      $paramObject = @{
-        'whitelistpublicip'  = $publicip
-        }
-      #Sets the IP address as an environment variable in the Azure Developer .env file.
-      azd env set IP_ADDRESS $publicip
-       

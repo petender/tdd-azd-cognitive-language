@@ -9,7 +9,7 @@ from azure.ai.vision.face.models import (
     FaceAttributeTypeRecognition04,
 )
 
-from azure.core.credentials import AzureKeyCredential
+from azure.identity import DefaultAzureCredential
 import requests
 from PIL import Image, ImageDraw, ImageFont
 from io import BytesIO
@@ -17,17 +17,15 @@ from io import BytesIO
 # Load environment variables from .env file
 load_dotenv()
 
-# Set the values of your face API endpoint and key
+# Set the values of your face API endpoint
 endpoint = os.getenv("FACE_ENDPOINT")
-key = os.getenv("FACE_KEY")
 
-print(endpoint, key)
 
-if not endpoint or not key:
-    raise ValueError("Missing environment variable 'FACE_ENDPOINT' or 'FACE_KEY'")
+if not endpoint:
+    raise ValueError("Missing environment variable 'FACE_ENDPOINT'")
 
 # Create a Face client
-face_client = FaceClient(endpoint, AzureKeyCredential(key))
+face_client = FaceClient(endpoint, DefaultAzureCredential())
 
 def analyze_face(image_url):
     # Detect faces in the image
@@ -50,10 +48,7 @@ def analyze_face(image_url):
     img = Image.open(BytesIO(response.content))
     draw = ImageDraw.Draw(img)
 
-     # Load a font with a larger size
-    font_path = "arial.ttf"  # Path to a .ttf font file
-    font_size = 20  # Adjust the font size as needed
-    font = ImageFont.truetype(font_path, font_size)
+    font = ImageFont.load_default()
 
     for face in detected_faces:
         bbox = face.face_rectangle
@@ -84,7 +79,7 @@ def analyze_face_local(image_path):
     # Detect faces in the image from local file path
     with open(image_path, 'rb') as image:
         detected_faces = face_client.detect(
-            image_content=image,
+            image_content=image.read(),
             detection_model='detection_03',
             recognition_model='recognition_04',
             return_face_id=True,
@@ -100,10 +95,7 @@ def analyze_face_local(image_path):
     img = Image.open(image_path)
     draw = ImageDraw.Draw(img)
 
-    # Load a font with a larger size
-    font_path = "arial.ttf"  # Path to a .ttf font file
-    font_size = 20  # Adjust the font size as needed
-    font = ImageFont.truetype(font_path, font_size)
+    font = ImageFont.load_default()
 
     for face in detected_faces:
         bbox = face.face_rectangle
@@ -144,7 +136,7 @@ def verify_faces(image1_path, image2_path):
     # Detect faces in the first image
     with open(image1_path, 'rb') as image1:
         detected_faces1 = face_client.detect(
-            image1,
+            image1.read(),
             detection_model='detection_03',
             recognition_model='recognition_04',
             return_face_id=True
@@ -156,7 +148,7 @@ def verify_faces(image1_path, image2_path):
     # Detect faces in the second image
     with open(image2_path, 'rb') as image2:
         detected_faces2 = face_client.detect(
-            image2,
+            image2.read(),
             detection_model='detection_03',
             recognition_model='recognition_04',
             return_face_id=True

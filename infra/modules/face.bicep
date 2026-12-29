@@ -16,7 +16,7 @@ resource faceService 'Microsoft.CognitiveServices/accounts@2022-03-01' = {
   }
   properties: {
     customSubDomainName: faceServiceName // Set the custom subdomain name for the face Service
-    disableLocalAuth: false // for now do not support api key authentication
+    disableLocalAuth: true
     publicNetworkAccess: (ipAddress != '') ? 'Enabled' : 'Disabled'
     networkAcls: (ipAddress != '') ? {
       defaultAction: 'Deny'
@@ -52,6 +52,7 @@ resource faceServiceUserRole 'Microsoft.Authorization/roleDefinitions@2022-04-01
 }
 
 resource faceServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: faceService
   name: guid(principalId, faceService.id, faceServiceUserRole.id)
   properties: {
     description: 'User role assignment for face Service'
@@ -63,5 +64,3 @@ resource faceServiceRBAC 'Microsoft.Authorization/roleAssignments@2022-04-01' = 
 
 output faceid string = faceService.id
 output endpoint string = faceService.properties.endpoint
-#disable-next-line outputs-should-not-contain-secrets // Don't use this in production, it's just for testing purposes.
-output apikey string = faceService.listKeys().key1

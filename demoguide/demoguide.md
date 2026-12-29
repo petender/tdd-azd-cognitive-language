@@ -38,10 +38,8 @@ Most Azure AI services are available through REST APIs and client library SDKs i
 
 
 * rg-%azdenvironmentname - Azure Resource Group.
-* app-face-%random% - App Service
-* plan-face-%random% - App Plan
-* app-face-%random%nsg - Network Security Group
-* app-face-%random%vnet - Virtual Network
+* cognitiveServicesnsg - Network Security Group
+* cognitiveServicesvnet - Virtual Network
 * cop-fa-face-%random% - Face API
 * cog-oa-face-%random% - Azure OpenAI
 * cog-sp-face-%random%  Speech Service
@@ -53,11 +51,7 @@ Most Azure AI services are available through REST APIs and client library SDKs i
 
 https://github.com/user-attachments/assets/ad7d4fdd-71a3-4707-aab8-f69c4dda66c4
 
-After the described in the [README.MD](../README.MD) is completeded, You will have a app service endpoint. For example...
-
-![image](https://github.com/user-attachments/assets/9d8a4e00-bc48-47cb-83bc-4d13edd65bb6)
-
-Navigate to that url and demonstrate the following AI Vision features
+After provisioning, follow [the local app instructions](../src/README.md), then navigate to `http://127.0.0.1:5000/` and demonstrate the following AI Vision features:
 
 * Tags
 * Caption

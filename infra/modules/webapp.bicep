@@ -3,11 +3,6 @@ param appServiceName string
 param appServerFarmName string
 param tags object
 
-param facekey string 
-param visionkey string
-param speechkey string
-param openaikey string  
-
 param faceendpoint string
 param visionendpoint string 
 param speechendpoint string
@@ -27,7 +22,7 @@ resource web 'Microsoft.Web/sites@2022-03-01' = {
     virtualNetworkSubnetId: vnet.properties.subnets[0].id
     serverFarmId: appServicePlan.id
     siteConfig: {
-      linuxFxVersion: 'PYTHON|3.11'
+      linuxFxVersion: 'PYTHON|3.12'
       ftpsState: 'Disabled'
     }
     httpsOnly: true
@@ -41,10 +36,6 @@ resource web 'Microsoft.Web/sites@2022-03-01' = {
     properties: {
       SCM_DO_BUILD_DURING_DEPLOYMENT: 'true'
 // read an environment variable from the azd env command
-      FACE_KEY: facekey
-      VISION_KEY: visionkey
-      SPEECH_KEY: speechkey
-      OPENAI_KEY: openaikey
       FACE_ENDPOINT: faceendpoint
       VISION_ENDPOINT: visionendpoint
       SPEECH_ENDPOINT: speechendpoint
